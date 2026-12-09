@@ -1,0 +1,12 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 27
+  productGUID: be08317399154dd5ac3a96e4064db2fe
+  companyName: Student Projects
+  productName: Capsule Run
+  defaultScreenWidth: 1280
+  defaultScreenHeight: 720
+  activeInputHandler: 0
