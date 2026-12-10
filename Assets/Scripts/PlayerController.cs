@@ -70,12 +70,25 @@ public class PlayerController : MonoBehaviour
         if (stats == null)
             return;
 
-        GUI.Box(new Rect(12, 12, 310, 78), "CAPSULE RUN");
-        GUI.Label(new Rect(24, 36, 290, 22), "Health: " + stats.Health + " / " + stats.MaxHealth);
-        string message = "WASD: move to the gold tile     R: restart";
-        if (finished) message = "Finish reached!     R: play again";
-        else if (!stats.IsAlive) message = "Out of health!     R: try again";
-        GUI.Label(new Rect(24, 59, 290, 22), message);
+        int size = Mathf.Clamp(Screen.height / 32, 16, 42);
+        var label = new GUIStyle(GUI.skin.label);
+        label.alignment = TextAnchor.MiddleCenter;
+        label.fontSize = size;
+        label.fontStyle = FontStyle.Bold;
+        label.normal.textColor = Color.green;
+        GUI.Label(new Rect(0, size * 0.5f, Screen.width, size * 2),
+            $"Health: {stats.Health} / {stats.MaxHealth}", label);
+
+        label.normal.textColor = new Color(1f, 0.28f, 0.28f);
+        GUI.Label(new Rect(0, Screen.height - size * 2.5f, Screen.width, size * 2),
+            "R — Restart", label);
+
+        if (finished)
+        {
+            label.normal.textColor = Color.white;
+            label.fontSize = size * 2;
+            GUI.Label(new Rect(0, 0, Screen.width, Screen.height), "You win", label);
+        }
     }
 }
 
