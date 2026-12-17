@@ -847,7 +847,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   startingHealth: 100
   moveSpeed: 5
-  movementLimits: {x: 8.5, y: 5.5}
 --- !u!54 &1323564786
 Rigidbody:
   m_ObjectHideFlags: 0
