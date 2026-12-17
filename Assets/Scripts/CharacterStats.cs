@@ -41,7 +41,7 @@ public class CharacterStats
         }
     }
 
-    // Like exercise B7: 1 HP means alive, 0 HP means dead.
+    // The player is alive while health is above zero.
     public bool IsAlive
     {
         get { return health > 0; }

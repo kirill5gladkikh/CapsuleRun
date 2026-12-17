@@ -30,9 +30,12 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         // Unity calls FixedUpdate at each physics step.
-        if (stats.IsAlive && !finished)
+        if (stats.IsAlive)
         {
-            MovePlayer();
+            if (finished == false)
+            {
+                MovePlayer();
+            }
         }
     }
 
@@ -52,7 +55,7 @@ public class PlayerController : MonoBehaviour
         body.MovePosition(next);
     }
 
-    // Like exercise B5: stop at the edge if the next position is outside the arena.
+    // Keep the player inside the arena.
     private float KeepInRange(float value, float min, float max)
     {
         if (value < min) return min;
@@ -109,7 +112,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Like ShowHp in class: pass in the text and display it on the game screen.
+    // Draw a centered label.
     private void ShowText(string text, int top, int size, Color color)
     {
         GUIStyle style = new GUIStyle(GUI.skin.label);
